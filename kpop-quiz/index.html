@@ -69,7 +69,7 @@
           <div class="seg" data-key="rounds"></div>
         </div>
         <div>
-          <div class="set-label">듣기 시간</div>
+          <div class="set-label">제한 시간</div>
           <div class="seg" data-key="time"></div>
         </div>
         <div>
@@ -80,10 +80,15 @@
           <div class="set-label">소리</div>
           <div class="seg" data-key="sound"></div>
         </div>
+        <div class="span2">
+          <div class="set-label">들려주는 길이 <small>(짧을수록 어려움 · 🔁 다시 듣기 가능)</small></div>
+          <div class="seg" data-key="clip"></div>
+        </div>
       </div>
       <div class="pool-info" id="poolInfo"></div>
     </div>
 
+    <div class="emote-bar"></div>
     <button id="startBtn" class="btn primary big">게임 시작</button>
     <p id="waitText" class="wait">방장이 게임을 시작하길 기다리는 중…</p>
     <button id="leaveBtn" class="btn ghost small center">방 나가기</button>
@@ -98,13 +103,17 @@
     <ul id="scoreBoard" class="score-board"></ul>
     <div class="stage-slot"></div>
     <div class="timer"><div id="timerFill"></div></div>
-    <div class="hints" id="hints"></div>
+    <div class="listen-row">
+      <button id="replayBtn" class="btn small" disabled>🔁 다시 듣기</button>
+      <div class="hints" id="hints"></div>
+    </div>
     <ul id="feed" class="feed"></ul>
     <form id="guessForm" class="guess">
       <input id="guessInput" placeholder="노래 제목 입력 (가수 X)" autocomplete="off" maxlength="40" />
       <button class="btn primary" type="submit">전송</button>
     </form>
     <div id="choices" class="choices"></div>
+    <div class="emote-bar"></div>
   </section>
 
   <!-- 4. 결과 -->
@@ -115,6 +124,7 @@
       <div class="panel-title">이번 게임에 나온 노래</div>
       <ol id="history" class="history"></ol>
     </div>
+    <div class="emote-bar"></div>
     <button id="againBtn" class="btn primary big">한 판 더 (로비로)</button>
     <p id="againWait" class="wait">방장이 다시 시작하면 로비로 돌아가요</p>
     <button id="exitBtn" class="btn ghost small center">나가기</button>
@@ -127,6 +137,7 @@
   </div>
 </div>
 <div id="toast"></div>
+<div id="emoteLayer"></div>
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="songs.js"></script>

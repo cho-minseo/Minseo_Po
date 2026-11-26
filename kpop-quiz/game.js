@@ -11,6 +11,8 @@ const COLORS = ['#ff4fa3', '#3ee0ff', '#ffd84f', '#b6ff4f'];
 const POINTS = [3, 2, 1];                // 정답 순서별 점수 (4등 이후 1점)
 const REVEAL_MS = 6000;                  // 정답 공개 화면 유지 시간
 const COUNTDOWN_MS = 3500;               // 라운드 시작 전 카운트다운
+const EMOTES = ['😂', '😱', '🤔', '😭', '🔥', '👏', '🫠', '💀', 'ㅋㅋㅋㅋㅋ', '아 뭐였더라', '이거 안다!!', '이걸 어케 맞혀', '나만 몰라?'];
+const EMOJI_COUNT = 8;                   // 앞 8개는 이모지, 나머지는 말풍선
 
 const CATEGORIES = [
   { id: 'all',    label: '전체 K-POP', test: () => true },
@@ -26,6 +28,7 @@ const CATEGORIES = [
 const SETTING_OPTIONS = {
   rounds: [[5, '5'], [10, '10'], [15, '15'], [20, '20']],
   time:   [[10, '10초'], [15, '15초'], [20, '20초'], [30, '30초']],
+  clip:   [[0.2, '0.2초'], [1, '1초'], [3, '3초'], [0, '계속']],
   mode:   [['type', '주관식'], ['choice', '객관식']],
   sound:  [['all', '모두 기기'], ['host', '방장만']],
 };
@@ -204,7 +207,7 @@ function leave(reason) {
 function freshRoom() {
   return {
     code: '', phase: 'lobby',
-    settings: { cats: ['all'], rounds: 10, time: 20, mode: 'type', sound: 'all' },
+    settings: { cats: ['all'], rounds: 10, time: 20, mode: 'type', sound: 'all', clip: 0 },
     players: [], queue: [], idx: 0, r: null, timer: null, nextTimer: null, history: [],
   };
 }
@@ -247,6 +250,22 @@ function hostRecv(from, msg, conn) {
     case 'guess': if (player) handleGuess(player, msg.text); break;
     case 'pick': if (player) handlePick(player, msg.i); break;
     case 'yterror': if (me) replaceBrokenSong(); break;
+    case 'emote': {
+      // 도배 방지: 1인당 0.5초에 1번
+      const now = Date.now();
+      if (!player || !Number.isInteger(msg.e) || !EMOTES[msg.e] || now - (player.lastEmote || 0) < 500) break;
+      player.lastEmote = now;
+      broadcast({ type: 'emote', e: msg.e, name: player.name, color: player.color });
+      break;
+    }
+    case 'replay': {
+      // '방장만' 소리 모드에서 참가자가 다시 듣기를 누르면 방장 기기에서 재생
+      const now = Date.now(), r = room.r;
+      if (!player || !r || r.done || now < r.t0 || now - (player.lastReplay || 0) < 1000) break;
+      player.lastReplay = now;
+      broadcast({ type: 'replayed', name: player.name, color: player.color });
+      break;
+    }
   }
 }
 
@@ -291,7 +310,7 @@ function nextRound() {
   room.r = r;
   broadcast({
     type: 'round', idx: room.idx, total: room.queue.length,
-    videoId: song.videoId, start, t0, time: s.time, mode: s.mode, sound: s.sound,
+    videoId: song.videoId, start, t0, time: s.time, mode: s.mode, sound: s.sound, clip: s.clip,
     hint1: chosungHint(song.title), hint2: song.artist,
     choices: r.choices && r.choices.map(c => ({ title: c.title, artist: c.artist })),
   });
@@ -379,6 +398,7 @@ function endGame() {
    ========================================================= */
 const audio = {
   player: null, ready: false, mode: 'idle', start: 0, volume: 80, active: false,
+  clipMs: 0, clipTimer: null,
   apiPromise: null,
 
   loadApi() {
@@ -413,6 +433,16 @@ const audio = {
       this.player.pauseVideo();
       this.player.seekTo(this.start, true);
       this.mode = 'loaded';
+    } else if (this.mode === 'clip') {
+      // 실제로 소리가 나기 시작한 순간부터 clipMs만큼만 재생하고 시작 지점으로 되감기
+      clearTimeout(this.clipTimer);
+      this.clipTimer = setTimeout(() => {
+        if (this.mode !== 'clip') return;
+        this.player.pauseVideo();
+        this.player.seekTo(this.start, true);
+        this.mode = 'loaded';
+        if (ui.round && !ui.round.revealed) $('#replayBtn').classList.add('pulse');
+      }, this.clipMs);
     } else if (this.mode === 'idle' && ui.screen === 'lobby') {
       markAudioOk();                          // 로비에서 실제로 재생됐다 = 이 기기는 소리 OK
     }
@@ -433,16 +463,33 @@ const audio = {
     this.player.loadVideoById({ videoId, startSeconds: start });
   },
 
-  play() {
+  // clipMs = 0이면 끝까지 계속 재생, 아니면 그 길이만 재생 (다시 듣기도 이 함수)
+  play(clipMs = 0) {
     if (!this.ready || !this.active) return;
-    if (this.mode !== 'loaded') this.mode = 'play';   // 아직 버퍼링 중이면 이어서 재생
-    else { this.mode = 'play'; this.player.seekTo(this.start, true); }
+    clearTimeout(this.clipTimer);
+    // 이미 재생 중이면 한 번 멈춰야 PLAYING 이벤트가 다시 와서 짧게 듣기 타이머가 정확히 시작됨
+    if (clipMs && this.player.getPlayerState() === YT.PlayerState.PLAYING) this.player.pauseVideo();
+    this.clipMs = clipMs;
+    this.mode = clipMs ? 'clip' : 'play';
+    this.player.seekTo(this.start, true);
+    this.player.unMute();
+    this.player.setVolume(this.volume);
+    this.player.playVideo();
+  },
+
+  // 정답 공개 때: 짧게 듣기 모드였어도 이어서 쭉 틀어 줌
+  playOn() {
+    if (!this.ready || !this.active) return;
+    clearTimeout(this.clipTimer);
+    if (this.mode === 'play') return;
+    this.mode = 'play';
     this.player.unMute();
     this.player.setVolume(this.volume);
     this.player.playVideo();
   },
 
   stop() {
+    clearTimeout(this.clipTimer);
     this.active = false; this.mode = 'idle';
     if (this.ready) this.player.pauseVideo();
   },
@@ -515,6 +562,11 @@ function clientRecv(m) {
     case 'judge': onJudge(m); break;
     case 'reveal': onReveal(m); break;
     case 'end': onEnd(m); break;
+    case 'emote': showEmote(m); break;
+    case 'replayed':
+      addFeed({ kind: 'sys', text: `🔁 ${m.name} 님이 다시 듣기` });
+      if (net.isHost && ui.round && !ui.round.revealed) audio.play(ui.round.clip * 1000);
+      break;
   }
 }
 
@@ -594,7 +646,9 @@ document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e
 
 /* ---------- 게임 진행 ---------- */
 function onRound(m) {
-  ui.round = { ...m, myCorrect: false, out: false, hintShown: 0, started: false };
+  ui.round = { ...m, myCorrect: false, out: false, hintShown: 0, started: false, revealed: false };
+  $('#replayBtn').disabled = true;
+  $('#replayBtn').classList.remove('pulse');
   if (ui.screen !== 'game') showScreen('game');
   $('#roundLabel').textContent = `${m.idx + 1} / ${m.total}`;
   $('#hints').innerHTML = '';
@@ -633,9 +687,11 @@ function tickRound() {
   }
   if (!m.started) {
     m.started = true;
-    if (ui.playsSound) audio.play();
+    if (ui.playsSound) audio.play(m.clip * 1000);
+    $('#replayBtn').disabled = false;
+    const msg = !ui.playsSound ? '방장 기기에서 재생 중' : m.clip ? `딱 ${m.clip}초만 들려줘요!` : '무슨 노래일까?';
     setCover(`<div class="disc"></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="cover-msg">${ui.playsSound ? '무슨 노래일까?' : '방장 기기에서 재생 중'}</div>`);
+      <div class="cover-msg">${msg}</div>`);
     if (m.mode === 'type') { $('#guessInput').disabled = false; $('#guessInput').focus({ preventScroll: true }); }
     else document.querySelectorAll('.choice').forEach(b => b.disabled = false);
   }
@@ -683,7 +739,11 @@ function onJudge(m) {
 
 function onReveal(m) {
   const r = ui.round;
+  if (r) r.revealed = true;
   clearInterval(ui.loop);
+  $('#replayBtn').disabled = true;
+  $('#replayBtn').classList.remove('pulse');
+  if (ui.playsSound) audio.playOn();
   $('#guessInput').disabled = true;
   $('#guessInput').placeholder = '노래 제목 입력 (가수 X)';
   $('#timerFill').style.transform = 'scaleX(0)';
@@ -738,6 +798,42 @@ $('#choices').addEventListener('click', e => {
   sendToHost({ type: 'pick', i: +b.dataset.i });
 });
 $('#volume').addEventListener('input', e => audio.setVolume(+e.target.value));
+$('#replayBtn').addEventListener('click', () => {
+  const r = ui.round;
+  if (!r || r.revealed || !r.started) return;
+  const now = Date.now();
+  if (now - (ui.lastReplay || 0) < 400) return;
+  ui.lastReplay = now;
+  $('#replayBtn').classList.remove('pulse');
+  if (ui.playsSound) audio.play(r.clip * 1000);
+  else sendToHost({ type: 'replay' });          // 방장만 소리 모드 → 방장 기기에서 다시 재생
+});
+
+/* ---------- 감정표현 ---------- */
+document.querySelectorAll('.emote-bar').forEach(bar => {
+  bar.innerHTML = EMOTES.map((e, i) => `<button data-e="${i}" class="${i >= EMOJI_COUNT ? 'txt' : ''}">${e}</button>`).join('');
+  bar.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b || !net.myId) return;
+    const now = Date.now();
+    if (now - (ui.lastEmote || 0) < 500) return;
+    ui.lastEmote = now;
+    sendToHost({ type: 'emote', e: +b.dataset.e });
+  });
+});
+
+function showEmote(m) {
+  const layer = $('#emoteLayer');
+  const app = $('#app').getBoundingClientRect();
+  const b = document.createElement('div');
+  b.className = 'bubble' + (m.e >= EMOJI_COUNT ? ' text' : '');
+  b.style.left = app.left + 20 + Math.random() * Math.max(40, app.width - 150) + 'px';
+  b.style.top = innerHeight * (0.4 + Math.random() * 0.25) + 'px';
+  b.style.setProperty('--rot', (Math.random() * 24 - 12).toFixed(1) + 'deg');
+  b.innerHTML = `<div class="e" style="border-color:${m.color}">${esc(EMOTES[m.e])}</div><div class="n" style="color:${m.color}">${esc(m.name)}</div>`;
+  layer.appendChild(b);
+  setTimeout(() => b.remove(), 2500);
+  while (layer.children.length > 30) layer.firstChild.remove();
+}
 
 function getName() {
   const n = $('#nameInput').value.trim();
