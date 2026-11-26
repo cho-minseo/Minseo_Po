@@ -62,7 +62,7 @@
         '3D 모델 클릭 연출과 1인칭 건물 구경하기 전환',
         '무료·상업 이용 가능한 폰트·에셋만 사용하고 출처 표기'
       ],
-      note: '개발일지에 트러블슈팅(원인·해결)을 표로 정리했습니다. 대표 이미지는 교체 예정입니다.',
+      note: '개발일지에 트러블슈팅(원인·해결)을 표로 정리했습니다.',
       links: [
         { t: 'GitHub ↗', h: 'https://github.com/cho-minseo/NakgobsaeClicker' },
         { t: '개발일지 ↗', h: 'https://cho-minseo.github.io/NakgobsaeClicker-devlog/' }
@@ -210,6 +210,9 @@
     $('#d-title').textContent = p.title;
     $('#d-meta').textContent = p.period;
     $('#d-role').textContent = p.role;
+    const media = $('#d-media');
+    media.innerHTML = p.video ? `<video controls playsinline preload="metadata"${p.img ? ` poster="${esc(p.img)}"` : ''} aria-label="${esc(p.title)} 플레이 영상"><source src="${esc(p.video)}" type="video/mp4"></video><p>플레이 영상</p>` : '';
+    media.hidden = !p.video;
     $('#d-list').innerHTML = p.outcomes.map((o) => `<li>${esc(o)}</li>`).join('');
     $('#d-skills').innerHTML = p.skills.map((s) => `<li>${esc(s)}</li>`).join('');
     $('#d-note').textContent = p.note || '';
@@ -222,6 +225,8 @@
     setTimeout(() => $('#d-close').focus(), 60);
   }
   function closeDrawer() {
+    const v = $('#d-media video');
+    if (v) v.pause();
     veil.classList.remove('on');
     drawer.classList.remove('open');
     drawer.setAttribute('aria-hidden', 'true');

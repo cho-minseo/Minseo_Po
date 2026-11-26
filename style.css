@@ -215,6 +215,9 @@ em { font-style: normal; position: relative; z-index: 0; }
 .drawer h3 { margin-top: 14px; font: 700 clamp(1.8rem, 3.6vw, 2.6rem)/1.15 var(--display); letter-spacing: -0.03em; }
 .drawer__meta { margin-top: 12px; font: 500 12px/1.5 var(--display); letter-spacing: 0.06em; color: var(--ink-soft); }
 .drawer__role { margin-top: 18px; padding: 14px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); font-weight: 700; font-size: 16px; }
+.drawer__media { margin-top: 20px; }
+.drawer__media video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--ink); }
+.drawer__media p { margin-top: 8px; font: 500 12px/1.5 var(--display); letter-spacing: 0.06em; color: var(--ink-faint); }
 .drawer__list { display: grid; gap: 12px; margin-top: 22px; }
 .drawer__list li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.75; color: var(--ink-soft); }
 .drawer__list li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; background: var(--green); }
