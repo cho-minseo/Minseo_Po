@@ -47,7 +47,7 @@
     {
       no: '03', title: '낙곱새 클리커', cat: '개인 프로젝트 · Unity 6', period: '2026.10',
       role: '기획·구현 1인 (쿠키 클리커 장르를 낙곱새 테마로 재해석한 연습 프로젝트)',
-      img: 'assets/nk-04-nakgopsae.webp',
+      img: 'assets/nk-play.webp',
       skills: ['Unity 6', 'C#', 'URP', 'Input System'],
       hl: [
         '건물·업그레이드·밸런스를 ScriptableObject 데이터로 분리해 Inspector에서 수정',
