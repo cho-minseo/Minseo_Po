@@ -35,24 +35,26 @@
   .st-score { display: inline-block; margin-top: 2px; padding: 2px 8px; border: 1px solid var(--ink); font: 700 13px/1.5 var(--display); }
   .st-score--ok { background: var(--ink); color: var(--paper); }
 
-  .st-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 48px); align-items: center; padding-top: 28px; }
-  .st-duo img { width: 100%; height: auto; border: 1px solid var(--ink); }
-  .st-duo dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0; border-top: 1px solid var(--line); }
-  .st-duo dl div { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .st-duo dt { font: 400 12px/1 var(--pixel); letter-spacing: 0.08em; color: var(--ink-faint); }
-  .st-duo dd { margin: 8px 0 0; font: 700 clamp(1.4rem, 2.6vw, 2rem)/1 var(--display); }
-  .st-duo .note { margin-top: 14px; font-size: 13px; color: var(--ink-faint); }
+  .st-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding-top: 8px; }
+  .st-stats > div { padding: 22px 20px 22px 0; border-bottom: 1px solid var(--line); }
+  .st-stats dt { font: 400 12px/1 var(--pixel); letter-spacing: 0.08em; color: var(--ink-faint); }
+  .st-stats dd { margin: 10px 0 0; font: 700 clamp(1.5rem, 2.8vw, 2.2rem)/1 var(--display); letter-spacing: -0.02em; }
+  .st-stats span { display: block; margin-top: 8px; font-size: 13.5px; color: var(--green-deep); font-weight: 700; }
+  .st-duo { list-style: none; margin: 0; padding: 28px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .st-duo a { display: block; overflow: hidden; border: 1px solid var(--ink); }
+  .st-duo img { display: block; width: 100%; height: auto; transition: transform 300ms var(--ease); }
 
   .st-end { margin-top: clamp(64px, 12vh, 120px); min-height: auto; }
   .st-end .contact__title { font-size: clamp(2rem, 4.6vw, 4rem); }
 
   @media (hover: hover) and (pointer: fine) {
-    .st-card__img:hover img { transform: scale(1.04); }
+    .st-card__img:hover img, .st-duo a:hover img { transform: scale(1.04); }
   }
   @media (max-width: 720px) {
-    .st-duo { grid-template-columns: 1fr; }
+    .st-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .st-duo { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   }
-  @media (prefers-reduced-motion: reduce) { .st-card__img img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .st-card__img img, .st-duo img { transition: none; } }
 </style>
 </head>
 <body>
@@ -80,8 +82,8 @@
   <section class="st-hero">
     <p class="eyebrow"><i class="ck" aria-hidden="true"></i> STUDY LOG</p>
     <h1 class="big">공부 <em>기록</em></h1>
-    <p class="lead">취업 준비 스터디에서 하루에 한 번씩 올린 학습 인증입니다. ITQ 한글·엑셀 실기와 컴퓨터활용능력(컴활) 필기 기출을 반복했고, 영어는 따로 매일 이어가고 있습니다.</p>
-    <div class="st-meta"><span>10일 연속 인증</span><span>2026.09.28 – 10.07</span><span>ITQ 한글·엑셀</span><span>컴활 필기</span><span>영어 연속 85일</span></div>
+    <p class="lead">취업 준비 스터디에서 하루에 한 번씩 올린 학습 인증입니다. ITQ 한글·엑셀 실기와 컴퓨터활용능력(컴활) 필기 기출을 반복했고, 영어는 듀오링고로 매일 이어가고 있습니다.</p>
+    <div class="st-meta"><span>10일 연속 인증</span><span>2026.09.28 – 10.07</span><span>ITQ 한글·엑셀</span><span>컴활 필기</span><span>영어 연속 95일</span></div>
   </section>
 
   <section class="st-sec" id="log">
@@ -156,20 +158,19 @@
   <section class="st-sec" id="english">
     <div class="st-sec__head">
       <h2>영어: 듀오링고</h2>
-      <p>캡처한 날 기준 기록입니다.</p>
+      <p>듀오링고 ‘2026년 한 해 돌아보기’ 기준입니다.</p>
     </div>
-    <div class="st-duo">
-      <img src="assets/study/duo.webp" alt="듀오링고 학습 현황: 연속 85일, 다이아몬드 리그, 영어 102.3, 92891 XP" loading="lazy" width="924" height="260">
-      <div>
-        <dl>
-          <div><dt>연속 학습</dt><dd>85일</dd></div>
-          <div><dt>리그</dt><dd>다이아몬드</dd></div>
-          <div><dt>영어 코스 점수</dt><dd>102.3</dd></div>
-          <div><dt>누적 경험치</dt><dd>92,891 XP</dd></div>
-        </dl>
-        <p class="note">85일 연속으로 레슨을 이어가며 리그 최상위 단계인 다이아몬드까지 올라갔습니다.</p>
-      </div>
-    </div>
+    <dl class="st-stats">
+      <div><dt>2026년 획득 XP</dt><dd>80,881 XP</dd><span>학습자 상위 1%</span></div>
+      <div><dt>다이아몬드 리그</dt><dd>8주</dd><span>최상위 리그에서 경쟁</span></div>
+      <div><dt>연속 학습</dt><dd>95일</dd><span>2026년 연속 학습 달성</span></div>
+      <div><dt>누적 XP</dt><dd>92,891 XP</dd><span>프로필 기준 전체 기록</span></div>
+    </dl>
+    <ul class="st-duo">
+      <li><a href="assets/study/duo-xp.webp" target="_blank" rel="noopener"><img src="assets/study/duo-xp.webp" alt="듀오링고 2026년 결산: 총 80881 XP 획득, 듀오링고 학습자 99%보다 많음" loading="lazy" width="600" height="762"></a></li>
+      <li><a href="assets/study/duo-league.webp" target="_blank" rel="noopener"><img src="assets/study/duo-league.webp" alt="듀오링고 2026년 결산: 다이아몬드 리그에서 8주 동안 경쟁" loading="lazy" width="600" height="762"></a></li>
+      <li><a href="assets/study/duo-streak.webp" target="_blank" rel="noopener"><img src="assets/study/duo-streak.webp" alt="듀오링고 2026년 결산: 95일 연속 학습 달성" loading="lazy" width="600" height="762"></a></li>
+    </ul>
   </section>
 
   <section class="contact st-end">
