@@ -9,12 +9,10 @@
 <style>
 /* 답을 먼저 쓰는 분석 보고서: 흰 바탕, 빨강은 핵심 수치에만, 숫자는 좁은 글꼴 */
 :root {
-  --bg: #ffffff; --fg: #191919; --muted: #62605c; --rule: #dcdad6; --panel: #f4f3f1; --accent: #cc0000; --line2: #8c8a86;
+  --bg: #f2f2f2; --fg: #091413; --muted: #4f5a55; --rule: #d3d6d5; --panel: #e6e9e8; --accent: #408a71; --line2: #8a9590;
   --body: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
   --num: "Barlow Condensed", "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #171614; --fg: #f1efeb; --muted: #aaa7a1; --rule: #3a3835; --panel: #23211f; --accent: #ff6b5e; --line2: #8f8c86; color-scheme: dark } }
-:root[data-theme="dark"] { --bg: #171614; --fg: #f1efeb; --muted: #aaa7a1; --rule: #3a3835; --panel: #23211f; --accent: #ff6b5e; --line2: #8f8c86; color-scheme: dark }
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere }
 .page { max-width: 860px; margin: 0 auto; padding-block: 48px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 44px }

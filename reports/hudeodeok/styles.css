@@ -23,12 +23,12 @@
 
 /* 02. Theme — change the palette here */
 :root {
-  --paper: #f2f0e8;
-  --ink: #24251f;
-  --muted: #6d7064;
-  --accent: #df542b;
-  --highlight: rgba(223, 84, 43, .3); /* accent, used as a marker pen */
-  --line: #d4d3c8;
+  --paper: #f2f2f2;
+  --ink: #091413;
+  --muted: #4f5a55;
+  --accent: #408a71;
+  --highlight: rgba(64, 138, 113, .3); /* accent, used as a marker pen */
+  --line: #d3d6d5;
   --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 * {
@@ -181,7 +181,7 @@ h1 em {
 }
 .intro {
   max-width: 440px;
-  color: #58594f;
+  color: #3f4a46;
   font-size: 18px;
   line-height: 1.85;
 }
@@ -200,7 +200,7 @@ h1 em {
   position: relative;
   min-height: 540px;
   overflow: hidden;
-  background: #514043;
+  background: #1d2b28;
 }
 .hero-art > img {
   position: absolute;
@@ -214,7 +214,7 @@ h1 em {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 55%, #14170ce6);
+  background: linear-gradient(transparent 55%, #091413e6);
 }
 .art-caption {
   position: absolute;
@@ -270,7 +270,7 @@ h1 em {
 }
 .prose p {
   margin: 0 0 21px;
-  color: #494d42;
+  color: #36423e;
   font-size: 16px;
   line-height: 2;
 }
@@ -287,8 +287,8 @@ h1 em {
   padding: 0 2px;
   color: var(--ink);
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cfilter id='p' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .875 0 0 0 0 .33 0 0 0 0 .17 0 0 0 1.5 -.3'/%3E%3CfeComposite in2='SourceGraphic' operator='in'/%3E%3C/filter%3E%3Cpath filter='url(%23p)' d='M0 11 Q40 8 90 10 T170 9 T240 10 V23 Q190 24 130 22 T50 23 T0 22 Z'/%3E%3C/svg%3E") 0 0 / 240px 100% repeat-x,
-    linear-gradient(transparent 50%, rgba(223, 84, 43, .12) 50%, rgba(223, 84, 43, .12) 92%, transparent 92%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cfilter id='p' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .251 0 0 0 0 .541 0 0 0 0 .443 0 0 0 1.5 -.3'/%3E%3CfeComposite in2='SourceGraphic' operator='in'/%3E%3C/filter%3E%3Cpath filter='url(%23p)' d='M0 11 Q40 8 90 10 T170 9 T240 10 V23 Q190 24 130 22 T50 23 T0 22 Z'/%3E%3C/svg%3E") 0 0 / 240px 100% repeat-x,
+    linear-gradient(transparent 50%, rgba(64, 138, 113, .14) 50%, rgba(64, 138, 113, .14) 92%, transparent 92%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -304,12 +304,12 @@ h1 em {
   border-top: 1px solid var(--line);
 }
 .analysis-bottom p {
-  color: #51564a;
+  color: #3f4a46;
 }
 .prose p.fix {
   margin-top: -6px;
   padding: 14px 18px;
-  background: #e6e7dc;
+  background: #e3e8e6;
   color: var(--ink);
   font-size: 15px;
   line-height: 1.85;
@@ -335,7 +335,7 @@ figure button {
   width: 100%;
   padding: 18px;
   border: 0;
-  background: #deded1;
+  background: #dce3e0;
   cursor: zoom-in;
 }
 figure img {
@@ -384,8 +384,8 @@ figcaption b {
   line-height: 1.85;
 }
 .comparison th {
-  background: #e6e7dc;
-  color: #414737;
+  background: #e3e8e6;
+  color: #285a48;
   font-size: 14px;
 }
 .comparison th:first-child {
@@ -445,7 +445,7 @@ details[open] summary::after {
 }
 .loop .eyebrow {
   margin-bottom: 15px;
-  color: #c1c1b3;
+  color: #bfc8c4;
 }
 .loop h2 {
   font-size: 32px;
@@ -459,12 +459,12 @@ details[open] summary::after {
 .step {
   position: relative;
   padding: 24px 24px 0 0;
-  border-top: 1px solid #66695b;
+  border-top: 1px solid #3c4a45;
 }
 .step b {
   display: block;
   margin-bottom: 20px;
-  color: #ef815e;
+  color: #8cbfae;
   font-size: 17px;
 }
 .step h3 {
@@ -472,7 +472,7 @@ details[open] summary::after {
   font-size: 21px;
 }
 .step p {
-  color: #bcbeb0;
+  color: #b4bfbb;
   font-size: 15px;
   line-height: 1.8;
 }
@@ -481,7 +481,7 @@ details[open] summary::after {
   position: absolute;
   top: 20px;
   right: 24px;
-  color: #bcbeb0;
+  color: #b4bfbb;
 }
 .reading-end {
   display: flex;
@@ -494,8 +494,8 @@ footer {
   justify-content: space-between;
   gap: 30px;
   padding: 26px 5vw;
-  background: #e6e5dc;
-  color: #66695d;
+  background: #e6e6e6;
+  color: #4f5a55;
   font-size: 13px;
   line-height: 1.9;
 }
@@ -524,7 +524,7 @@ dialog {
   background: var(--paper);
 }
 dialog::backdrop {
-  background: #10130ce6;
+  background: #091413e6;
 }
 dialog img {
   display: block;
