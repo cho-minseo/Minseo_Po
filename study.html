@@ -35,7 +35,7 @@
   .st-score { display: inline-block; margin-top: 2px; padding: 2px 8px; border: 1px solid var(--ink); font: 700 13px/1.5 var(--display); }
   .st-score--ok { background: var(--ink); color: var(--paper); }
 
-  .st-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding-top: 8px; }
+  .st-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding-top: 8px; }
   .st-stats > div { padding: 22px 20px 22px 0; border-bottom: 1px solid var(--line); }
   .st-stats dt { font: 400 12px/1 var(--pixel); letter-spacing: 0.08em; color: var(--ink-faint); }
   .st-stats dd { margin: 10px 0 0; font: 700 clamp(1.5rem, 2.8vw, 2.2rem)/1 var(--display); letter-spacing: -0.02em; }
@@ -64,6 +64,7 @@
   }
   @media (max-width: 720px) {
     .st-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .st-stats > div:first-child { grid-column: 1 / -1; }
     .st-duo { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   }
   @media (prefers-reduced-motion: reduce) { .st-card__img img, .st-duo img { transition: none; } }
@@ -216,6 +217,7 @@
       <p>듀오링고 ‘2026년 한 해 돌아보기’ 기준입니다.</p>
     </div>
     <dl class="st-stats">
+      <div><dt>영어 점수</dt><dd>102.3</dd><span>듀오링고 영어 코스 점수</span></div>
       <div><dt>2026년 획득 XP</dt><dd>80,881 XP</dd><span>학습자 상위 1%</span></div>
       <div><dt>다이아몬드 리그</dt><dd>8주</dd><span>최상위 리그에서 경쟁</span></div>
       <div><dt>연속 학습</dt><dd>95일</dd><span>2026년 연속 학습 달성</span></div>
