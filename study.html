@@ -44,6 +44,18 @@
   .st-duo a { display: block; overflow: hidden; border: 1px solid var(--ink); }
   .st-duo img { display: block; width: 100%; height: auto; transition: transform 300ms var(--ease); }
 
+  .st-certs { list-style: none; margin: 0; padding: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .st-cert { --c: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 100%; padding: 22px 22px 20px; background: var(--paper-deep); clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+  .st-cert--key { background: var(--ink); color: var(--paper); }
+  .st-cert__kind { width: max-content; padding: 5px 9px; background: var(--green); color: #fff; font: 400 12px/1 var(--pixel); letter-spacing: 0.08em; }
+  .st-cert h3 { font: 700 18px/1.4 var(--display); letter-spacing: -0.01em; }
+  .st-cert__res { font: 700 15px/1.5 var(--body); color: var(--green-deep); }
+  .st-cert--key .st-cert__res { color: var(--green-tint); }
+  .st-cert__meta { margin-top: auto; font-size: 13.5px; color: var(--ink-faint); }
+  .st-cert--key .st-cert__meta { color: rgba(242, 242, 242, 0.72); }
+  .st-cert__go { width: max-content; font: 700 12px/1 var(--display); letter-spacing: 0.1em; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+  .st-cert__go:hover { color: var(--green); }
+
   .st-end { margin-top: clamp(64px, 12vh, 120px); min-height: auto; }
   .st-end .contact__title { font-size: clamp(2rem, 4.6vw, 4rem); }
 
@@ -83,8 +95,51 @@
     <p class="eyebrow"><i class="ck" aria-hidden="true"></i> STUDY LOG</p>
     <h1 class="big">공부 <em>기록</em></h1>
     <p class="lead">취업 준비 스터디에서 하루에 한 번씩 올린 학습 인증입니다. ITQ 한글·엑셀 실기와 컴퓨터활용능력(컴활) 필기 기출을 반복했고, 영어는 듀오링고로 매일 이어가고 있습니다.</p>
-    <div class="st-meta"><span>10일 연속 인증</span><span>2026.09.28 – 10.07</span><span>ITQ 한글·엑셀</span><span>컴활 필기</span><span>영어 연속 95일</span></div>
+    <div class="st-meta"><span>10일 연속 인증</span><span>2026.09.28 – 10.07</span><span>ITQ 3과목 A등급</span><span>컴활 필기</span><span>영어 연속 95일</span></div>
   </section>
+
+  <section class="st-sec" id="certs">
+    <div class="st-sec__head">
+      <h2>자격·수료</h2>
+      <p>배지는 발급처 확인 페이지로 연결됩니다.</p>
+    </div>
+    <ul class="st-certs">
+      <li class="st-cert st-cert--key">
+        <span class="st-cert__kind">자격증</span>
+        <h3>ITQ 한글 · 엑셀 · 파워포인트</h3>
+        <p class="st-cert__res">3과목 모두 A등급</p>
+        <p class="st-cert__meta">2026.12.03 취득 · 자격과정 2026.04.14 – 04.30</p>
+      </li>
+      <li class="st-cert">
+        <span class="st-cert__kind">수료</span>
+        <h3>NEW AICE Basic 학습패키지</h3>
+        <p class="st-cert__res">KT·한국경제신문 · 21강 100% 수강</p>
+        <p class="st-cert__meta">2026.12.07 수료</p>
+      </li>
+      <li class="st-cert">
+        <span class="st-cert__kind">COURSE BADGE</span>
+        <h3>AI Fluency: Framework and Foundations</h3>
+        <p class="st-cert__res">Claude Academy 수료</p>
+        <p class="st-cert__meta">2026.12.10 발급</p>
+        <a class="st-cert__go" href="https://academy.claude.com/verify/d102a83eaecb7c1cbe32449084917f86" target="_blank" rel="noopener">배지 확인 &#8599;</a>
+      </li>
+      <li class="st-cert">
+        <span class="st-cert__kind">COURSE BADGE</span>
+        <h3>AI Capabilities and Limitations</h3>
+        <p class="st-cert__res">Claude Academy 수료</p>
+        <p class="st-cert__meta">2026.12.10 발급</p>
+        <a class="st-cert__go" href="https://academy.claude.com/verify/23aaae7b2a8ab825a7148cebf5562331" target="_blank" rel="noopener">배지 확인 &#8599;</a>
+      </li>
+      <li class="st-cert">
+        <span class="st-cert__kind">COURSE BADGE</span>
+        <h3>Claude Code 101</h3>
+        <p class="st-cert__res">Claude Academy 수료</p>
+        <p class="st-cert__meta">2026.12.10 발급</p>
+        <a class="st-cert__go" href="https://academy.claude.com/verify/eaa987beae76abfca460cb3749608e27" target="_blank" rel="noopener">배지 확인 &#8599;</a>
+      </li>
+    </ul>
+  </section>
+
 
   <section class="st-sec" id="log">
     <div class="st-sec__head">

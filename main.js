@@ -25,7 +25,31 @@
       note: '팀 저장소는 비공개입니다.', links: []
     },
     {
-      no: '02', title: 'Jump Impossible', cat: '팀 프로젝트 · 진행 중', period: '2026.08 — 현재',
+      no: '02', title: '초성보고 노래맞히기 (Roblox)', cat: '개인 프로젝트 · Roblox 출시', period: '2026.11 — 2026.12',
+      role: '기획·구현 1인 (웹 멀티 퀴즈를 Roblox 게임으로 옮겨 2026.12 전체 공개)',
+      img: 'assets/project-kpop-roblox.webp',
+      video: 'assets/project-kpop-roblox.mp4',
+      skills: ['Roblox Studio', 'Luau', 'DataStoreService', 'MarketplaceService'],
+      hl: [
+        '음원 없이 곡 정보·초성·가수 힌트만 보고 맞히는 최대 4인 K-POP 파티 퀴즈',
+        '정답·판정·점수는 서버만 갖고, 클라이언트에는 공개된 힌트만 보내 정답 유출을 막음',
+        '한 서버에서 여러 방을 동시에 운영하고, 객석에서 다른 방 게임을 관전'
+      ],
+      outcomes: [
+        '저작권 때문에 원곡을 틀 수 없어 “듣고 맞히기”를 “보고 맞히기”로 바꾸고, 소리는 허밍 릴레이(보이스 채팅)로 채움',
+        '클래식(힌트), 이모지 퀴즈, 허밍 릴레이 3가지 모드. 힌트는 제한 시간의 0·27·54·80% 시점에 하나씩 공개',
+        '세대(1~5세대)와 종류(여돌·남돌·솔로·발라드)를 골라 출제 범위를 정하고, 고른 범위의 곡 수를 바로 표시',
+        '웹 버전 곡 목록을 변환 스크립트로 옮겨 531곡 수록. 전체이용가 등급을 받으려고 술 제목 2곡을 빼고 이모지 힌트 12곡을 순화',
+        '한글 조합 중 Enter를 치면 마지막 글자가 빠지는 문제를 0.15초 대기 후 합쳐 보내는 방식으로 해결',
+        '방 공개 범위(공개·친구만·4자리 비밀번호)와 비밀번호 입력 횟수 제한',
+        '먼저 맞힌 순서대로 3·2·1점, 답 연타 방지 쿨다운, 감정표현(이모트) 버튼',
+        '로벅스 “다음 힌트 먼저 보기” 결제 로직 구현 (산 사람 화면에만 공개, 점수는 살 수 없음 · 상품 등록 전)'
+      ],
+      note: '플레이 영상은 소리 없이 한 라운드를 잘라 넣었습니다.',
+      links: []
+    },
+    {
+      no: '03', title: 'Jump Impossible', cat: '팀 프로젝트 · 완료', period: '2026.08 — 2026.12',
       role: 'UI 연출·배치 및 시스템 UI 담당 (개발·기획 연결)',
       img: 'assets/project-jump-impossible.webp',
       skills: ['Unity', 'C#', 'GitHub', 'Aseprite'],
@@ -45,7 +69,7 @@
       links: [{ t: '개발일지 ↗', h: 'https://cho-minseo.github.io/JumpImpossible-devlog/' }]
     },
     {
-      no: '03', title: '낙곱새 클리커', cat: '개인 프로젝트 · Unity 6', period: '2026.10',
+      no: '04', title: '낙곱새 클리커', cat: '개인 프로젝트 · Unity 6', period: '2026.10',
       role: '기획·구현 1인 (쿠키 클리커 장르를 낙곱새 테마로 재해석한 연습 프로젝트)',
       img: 'assets/nk-play.webp',
       skills: ['Unity 6', 'C#', 'URP', 'Input System'],
@@ -69,7 +93,7 @@
       ]
     },
     {
-      no: '04', title: '메이플 키우기 QA 자동화', cat: '수업 팀 과제(3인) · QA 자동화', period: '2026.06',
+      no: '05', title: '메이플 키우기 QA 자동화', cat: '수업 팀 과제(3인) · QA 자동화', period: '2026.06',
       role: '자동화 테스트 코드 실행·수정과 결과 정리',
       scene: 'auto',
       skills: ['Python', 'OpenCV', 'PyAutoGUI', 'Tesseract OCR', 'openpyxl'],
@@ -89,7 +113,7 @@
       links: []
     },
     {
-      no: '05', title: 'Fragments Of Mind', cat: '팀 프로젝트(4인) · 2D 스토리 탈출', period: '2025.11 · 2학년',
+      no: '06', title: 'Fragments Of Mind', cat: '팀 프로젝트(4인) · 2D 스토리 탈출', period: '2025.11 · 2학년',
       role: '조장 · 전체 게임 구조 · 스테이지 구현 전반',
       img: 'assets/title.webp',
       skills: ['Unity', 'C#'],
@@ -107,7 +131,7 @@
       note: '컷신 아트, 스토리·시놉시스, 맵 구조는 팀원이 제작했습니다.', links: []
     },
     {
-      no: '06', title: 'Re제로부터 시작하는 노숙생활', cat: '팀 프로젝트(4인) · 게임 개발·데이터 분석', period: '2024.03 — 2024.07',
+      no: '07', title: 'Re제로부터 시작하는 노숙생활', cat: '팀 프로젝트(4인) · 게임 개발·데이터 분석', period: '2024.03 — 2024.07',
       role: '게임 개발, 로그 연동, UA 마케팅 실험·분석, GM 업무 체험',
       scene: 'rezero',
       skills: ['C', 'Google Sheets API', 'GitHub'],
