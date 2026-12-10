@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이벤트 기획 · 젠레스 존 제로 시즌 이벤트 | 조민서</title>
+<meta name="description" content="수업 팀 프로젝트로 젠레스 존 제로의 추석·600일 겨울 이벤트를 벤치마킹, 예산 견적, 데이터 테이블, 어뷰징 대응까지 기획했습니다.">
+<link rel="icon" type="image/png" href="../index_files/minseo-checkpoint-logo_3d2f7d50.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* 기획서 페이지 전용. 색·글꼴·버튼은 style.css의 토큰을 그대로 쓴다. */
+  .ga { padding: 0 var(--gutter) 120px; max-width: 1180px; margin: 0 auto; }
+  .ga-sec { padding-top: 88px; scroll-margin-top: calc(var(--bar-h) + 12px); }
+  .ga-sec__head { display: grid; gap: 12px; margin-bottom: 32px; padding-bottom: 18px; border-bottom: 1px solid var(--ink); }
+  .ga-sec__no { font: 700 12px/1 var(--display); letter-spacing: 0.14em; color: var(--green-deep); }
+  .ga h2 { font: 700 clamp(24px, 3.4vw, 34px)/1.3 var(--body); letter-spacing: -0.02em; }
+  .ga h3 { font: 700 18px/1.45 var(--body); letter-spacing: -0.01em; margin-bottom: 8px; }
+  .ga p { color: var(--ink); }
+  .ga ol, .ga ul { list-style: none; margin: 0; padding: 0; }
+  .src { margin-top: 14px; font-size: 12.5px; line-height: 1.7; color: var(--ink-faint); }
+  .lbl { font: 700 11px/1 var(--display); letter-spacing: 0.14em; color: var(--green-deep); }
+
+  /* hero */
+  .ga-hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+  .ga-hero h1 { margin-top: 18px; font: 900 clamp(38px, 6.6vw, 76px)/1.06 var(--body); letter-spacing: -0.035em; }
+  .ga-hero h1 em { font-style: normal; color: var(--green); }
+  .ga-hero__sub { margin-top: 18px; font-size: clamp(16px, 1.8vw, 19px); color: var(--ink-soft); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .chip { padding: 6px 12px; border: 1px solid var(--line); background: #fff; font-size: 13px; line-height: 1.4; }
+  .chip b { font-weight: 700; margin-right: 6px; color: var(--green-deep); }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 30px; }
+  .toc a { font: 700 12px/1 var(--display); letter-spacing: 0.08em; padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color 160ms var(--ease), color 160ms var(--ease); }
+  .toc a b { color: var(--green); margin-right: 6px; }
+
+  /* 핵심 기획 박스 + 빼꼼 북극곰 */
+  .verdict { position: relative; overflow: hidden; background: var(--ink); color: var(--paper); padding: 28px 28px 150px; }
+  .verdict .lbl { color: var(--green-tint); }
+  .verdict p { color: var(--paper); margin-top: 14px; font: 700 clamp(18px, 2vw, 22px)/1.55 var(--body); letter-spacing: -0.01em; }
+  .verdict p span { color: var(--green-tint); }
+  .verdict__bear { position: absolute; right: -6px; bottom: -4px; width: min(230px, 62%); height: auto; pointer-events: none; }
+  .verdict__say { position: absolute; left: 28px; bottom: 26px; font: 700 13px/1.4 var(--display); letter-spacing: 0.06em; color: var(--green-tint); }
+
+  /* 01 배경 */
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--ink); background: #fff; }
+  .stat { padding: 22px 20px; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat__v { font: 700 clamp(30px, 4vw, 44px)/1 var(--display); letter-spacing: -0.03em; }
+  .stat__v small { font-size: 0.42em; margin-left: 4px; letter-spacing: 0; font-family: var(--body); }
+  .stat__k { margin-top: 12px; font-weight: 700; font-size: 14px; }
+  .stat__s { margin-top: 2px; font-size: 12px; color: var(--ink-faint); }
+  .meme { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin-top: 28px; align-items: center; }
+  .shot { background: #fff; border: 1px solid var(--line); padding: 10px; margin: 0; }
+  .shot img { width: 100%; height: auto; display: block; background: #111; }
+  .shot figcaption { padding: 10px 4px 2px; font-size: 13px; color: var(--ink-faint); }
+  .dots { display: grid; gap: 10px; }
+  .dots li { position: relative; padding-left: 16px; font-size: 15px; }
+  .dots li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 6px; height: 6px; background: var(--green); }
+  .callout { margin-top: 28px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; padding: 20px 22px; border-left: 4px solid var(--green); background: #fff; }
+  .callout strong { font: 700 15px/1.5 var(--body); color: var(--green-deep); white-space: nowrap; }
+
+  /* 02 개요 */
+  .facts2 { border-top: 1px solid var(--ink); margin: 0; }
+  .facts2 div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .facts2 dt { font-weight: 700; font-size: 14px; color: var(--green-deep); }
+  .facts2 dd { font-size: 15px; margin: 0; }
+  .facts2 dd small { display: block; color: var(--ink-faint); font-size: 13px; }
+
+  /* 루프 · 흐름 */
+  .loop ol { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 0; }
+  .loop li { position: relative; padding: 18px 26px 18px 18px; background: #fff; border: 1px solid var(--ink); margin-right: -1px; }
+  .loop li.hot { background: var(--ink); color: var(--paper); }
+  .loop li.hot p { color: var(--green-tint); }
+  .loop li b { display: block; font: 700 12px/1 var(--display); letter-spacing: 0.12em; color: var(--green); margin-bottom: 10px; }
+  .loop li strong { font-size: 18px; }
+  .loop li p { font-size: 13.5px; color: var(--ink-faint); margin-top: 4px; }
+  .loop li:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); z-index: 1; width: 20px; height: 20px; display: grid; place-items: center; background: var(--green); color: #fff; font: 700 12px/1 var(--display); }
+
+  /* 비교 표 */
+  .cmp { width: 100%; border-collapse: collapse; margin-top: 32px; background: #fff; border: 1px solid var(--ink); font-size: 14.5px; }
+  .cmp th, .cmp td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cmp thead th { font: 700 12px/1.2 var(--display); letter-spacing: 0.08em; color: var(--green-deep); border-bottom: 1px solid var(--ink); }
+  .cmp tbody th { font-weight: 700; white-space: nowrap; }
+  .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+  .cmp .on { font-weight: 700; color: var(--green-deep); }
+  .stages { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 20px; }
+  .stages span { padding: 7px 12px; border: 1px solid var(--ink); font-size: 13.5px; font-weight: 700; background: var(--paper); }
+  .stages span.max { background: var(--ink); color: var(--paper); }
+  .stages i { font-style: normal; color: var(--green); font-weight: 700; }
+
+  /* 카드 3개 */
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+  .three > div { padding: 20px 22px; border-top: 3px solid var(--green); background: #fff; }
+  .three h3 { font-size: 16px; }
+  .three p { font-size: 14.5px; }
+  .three .lbl { display: block; margin-bottom: 10px; }
+  .big-num { font: 700 30px/1 var(--display); letter-spacing: -0.02em; margin: 4px 0 10px; }
+
+  /* 대사 */
+  .lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .line { padding: 18px 20px; background: #fff; border: 1px solid var(--line); }
+  .line.hot { border-color: var(--ink); box-shadow: 4px 4px 0 var(--green); }
+  .line .lbl { display: block; margin-bottom: 8px; }
+  .line q { display: block; font: 700 18px/1.4 var(--display); quotes: none; }
+  .line small { display: block; margin-top: 4px; color: var(--ink-faint); font-size: 13.5px; }
+
+  /* 06 요약 */
+  .sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+  .sum li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 18px 18px 18px 0; border-bottom: 1px solid var(--line); }
+  .sum b { font: 700 18px/1.4 var(--display); color: var(--green); }
+  .sum p { font-size: 15px; }
+  .refs { margin-top: 36px; padding: 22px 24px; background: #fff; border: 1px solid var(--line); }
+  .refs ul { margin-top: 12px; display: grid; gap: 6px; }
+  .refs li { font-size: 13.5px; color: var(--ink-faint); padding-left: 14px; position: relative; }
+  .refs li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 5px; height: 5px; background: var(--ink-faint); }
+  .refs a { color: var(--ink-faint); border-bottom: 1px solid var(--green-tint); }
+  .credit { margin-top: 18px; font-size: 12.5px; color: var(--ink-faint); }
+
+  .ga-foot { margin-top: 80px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 500 11px/1 var(--display); letter-spacing: 0.1em; color: var(--ink-faint); }
+  .ga-foot a { color: var(--ink); border-bottom: 1px solid var(--green); padding-bottom: 2px; }
+
+  @media (max-width: 960px) {
+    .ga-hero, .meme { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .three { grid-template-columns: minmax(0, 1fr); }
+    .loop ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  }
+  @media (max-width: 640px) {
+    .ga-sec { padding-top: 64px; }
+    .stats, .sum, .lines { grid-template-columns: minmax(0, 1fr); }
+    .stat + .stat { border-left: 0; border-top: 1px solid var(--line); }
+    .loop ol { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+    .loop li { margin-right: 0; margin-bottom: -1px; }
+    .loop li:not(:last-child)::after { content: "↓"; right: auto; left: 18px; top: auto; bottom: -10px; transform: none; }
+    .callout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .facts2 div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .cmp th, .cmp td { padding: 10px 10px; }
+    .verdict { padding: 22px 22px 140px; }
+    .verdict__bear { width: 52%; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .toc a:hover { color: var(--green-deep); border-color: var(--green); }
+    .ga-foot a:hover { color: var(--green-deep); }
+  }
+  .verdict--plain { padding-bottom: 28px; }
+  .cmp caption { caption-side: top; }
+  .dots b { color: var(--green-deep); margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#ga-main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="brand" href="../index.html"><i class="ck" aria-hidden="true"></i> <span class="brand__t">MINSEO JO</span></a>
+  <nav class="bar__nav" aria-label="주요 메뉴">
+    <a class="nl" href="../index.html#work">ALL PROJECT</a>
+    <a class="nl" href="../game-history.html">PLAY LOG</a>
+    <a class="nl is-on" href="../reports.html">GAME REPORT</a>
+  </nav>
+</header>
+
+<main class="ga" id="ga-main">
+
+  <section class="ga-hero" aria-labelledby="ga-title">
+    <div>
+      <p class="eyebrow"><i class="ck" aria-hidden="true"></i> EVENT PLANNING · 2025.09 – 2025.12</p>
+      <h1 id="ga-title">젠레스 존 제로<br><em>시즌 이벤트</em> 기획</h1>
+      <p class="ga-hero__sub">수업 팀 프로젝트. 경쟁작 벤치마킹부터 추석·600일 겨울 이벤트, 예산 견적, 데이터 테이블, 어뷰징 대응까지 한 학기 동안 이어서 기획했습니다.</p>
+      <div class="chips">
+        <span class="chip"><b>게임</b>젠레스 존 제로 (HoYoverse)</span>
+        <span class="chip"><b>비교작</b>명조: 워더링 웨이브</span>
+        <span class="chip"><b>이벤트</b>추석 · 600일 겨울</span>
+        <span class="chip"><b>예산</b>3천만 원 (수업 가정)</span>
+      </div>
+      <nav class="toc" aria-label="목차">
+        <a href="#s1"><b>01</b>벤치마킹</a>
+        <a href="#s2"><b>02</b>추석 이벤트</a>
+        <a href="#s3"><b>03</b>600일 겨울 이벤트</a>
+        <a href="#s4"><b>04</b>반응 저조 대응</a>
+        <a href="#s5"><b>05</b>데이터 테이블</a>
+        <a href="#s6"><b>06</b>어뷰징 대응</a>
+      </nav>
+    </div>
+    <aside class="verdict verdict--plain" aria-label="핵심 기획">
+      <span class="lbl">핵심 기획</span>
+      <p>경쟁작이 들은 <span>‘보상이 짜다’</span>는 평을<br>확정 보상과 천장으로 막고,<br>예산은 MV·코스튬에 몰고 나머지는 <span>기존 시스템 재활용</span>.</p>
+    </aside>
+  </section>
+
+  <!-- 01 -->
+  <section class="ga-sec" id="s1" aria-labelledby="s1-t">
+    <div class="ga-sec__head">
+      <span class="ga-sec__no">01 경쟁작 벤치마킹</span>
+      <h2 id="s1-t">같은 타겟을 노리는 명조의 추석 이벤트부터 뜯어봄</h2>
+    </div>
+    <ul class="dots">
+      <li><b>장르</b> 둘 다 액션 RPG 기반 (젠레스 존 제로는 어반 판타지 로그라이트 ARPG, 명조는 오픈 월드 액션 RPG)</li>
+      <li><b>전투</b> 캐릭터마다 고유 액션과 속성이 있고, 캐릭터를 바꾸며 연계 공격을 이어감</li>
+      <li><b>연출·BM</b> 캐릭터 간 선택지 대화와 애니메이션 연출, 가챠로 캐릭터·장비를 얻는 구조가 같음</li>
+      <li><b>타겟</b> 애니풍 그래픽과 수집 욕구에 반응하는 글로벌 유저</li>
+    </ul>
+    <table class="cmp">
+      <thead><tr><th scope="col">항목</th><th scope="col">명조 · 달맞이 축제</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">핵심 참여</th><td>마을 축제 맵의 부스 체험, 소원 의뢰를 받아 가게를 꾸리는 미니게임, 인기도(Popularity) 단계 달성</td></tr>
+        <tr><th scope="row">주요 보상</th><td>게임 재화·강화 아이템, 이벤트 한정 장식, 인기도 단계별 보상</td></tr>
+        <tr><th scope="row">강점</th><td>부스마다 활동이 달라 반복 피로가 적음 · 스토리 컷신 몰입감 · 축제 분위기 연출</td></tr>
+        <tr><th scope="row" class="on">약점</th><td class="on">부스는 신선하지만 보상 효율이 낮다는 평이 많음 · 스토리 위주라 반복 참여 동기가 약함</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>그래서</strong><p>부스·미니게임처럼 반복을 덜 지루하게 만드는 장점은 가져오고, 보상 효율이라는 약점은 우리 이벤트에서 확정 보상과 천장으로 해결하기로 했습니다.</p></div>
+  </section>
+
+  <!-- 02 -->
+  <section class="ga-sec" id="s2" aria-labelledby="s2-t">
+    <div class="ga-sec__head">
+      <span class="ga-sec__no">02 추석 이벤트 · 달빛 송편 페스티벌 (4주)</span>
+      <h2 id="s2-t">추석을 뉴에리두의 도시 축제로 옮김</h2>
+    </div>
+    <div class="loop" style="--n:4">
+      <ol>
+        <li><b>01</b><strong>의뢰 · 공동 조사</strong><p>이벤트 스토리와 로프넷 의뢰를 깨면 송편 재료를 랜덤으로 얻음</p></li>
+        <li><b>02</b><strong>송편 제작</strong><p>일반·레어·특수 재료 3개를 골라 조합. 재료 등급에 따라 송편 색 확률이 바뀜</p></li>
+        <li><b>03</b><strong>송편 나눔</strong><p>만든 송편을 밤부와 함께 탐사로 보냄. 하루 10회, 회당 20분</p></li>
+        <li class="hot"><b>04</b><strong>확률 보상</strong><p>송편 색에 따라 재화부터 한정 캐릭터 스킨까지</p></li>
+      </ol>
+    </div>
+
+    <div class="three">
+      <div><span class="lbl">장점 가져오기</span><h3>부스와 미니게임</h3><p>송편 부스, 소원 부스, 숨은 밤부를 찾아 사진 찍는 달토끼 부스. 오락실에는 달토끼 잡기·윷놀이·투호 미니게임을 넣었습니다.</p></div>
+      <div><span class="lbl">약점 고치기</span><h3>핵심 보상은 확정으로</h3><p>스토리 달성률 20·40·60·80%마다 광장 장식이 바뀌고, 100%에서 한정 밤부 스킨과 칭호를 확정 지급합니다.</p></div>
+      <div><span class="lbl">약점 고치기</span><h3>천장 100회</h3><p>4주 동안 최대 280회 나눔 중 100회에 천장. 18일 이상 쉬면 천장에 못 닿아, 탐사 추가권(유료)이 복귀 동기가 됩니다. 스킨은 미보유분만 나옵니다.</p></div>
+    </div>
+
+    <table class="cmp">
+      <caption class="lbl" style="text-align:left;padding:0 0 10px">송편별 보상 확률 (초안)</caption>
+      <thead><tr><th scope="col">송편</th><th scope="col">보상과 확률</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">흰 송편</th><td>데니 100%</td></tr>
+        <tr><th scope="row">노랑 송편</th><td>데니 70% · W-엔진 에너지 모듈 30%</td></tr>
+        <tr><th scope="row">초록 송편</th><td>W-엔진 에너지 모듈 50% · 선임 조사원 기록 35% · 오리지널 마스터 테이프 15%</td></tr>
+        <tr><th scope="row">보라 송편</th><td>선임 조사원 기록 50% · 오리지널 마스터 테이프 35% · 밤부 티켓 15%</td></tr>
+        <tr><th scope="row" class="on">핑크 송편</th><td class="on">기밀 마스터 테이프 40% · 폴리크롬 30% · 밤부 스킨 15% · W-엔진 10% · 캐릭터 스킨 5%</td></tr>
+      </tbody>
+    </table>
+    <p class="src">출석 보상으로 핑크 송편 확률을 1.3% 올려 주는 재료를 지급하고, 추석 한정 스킨은 확률 보상과 상점 구매 두 경로로 열어 두었습니다.</p>
+  </section>
+
+  <!-- 03 -->
+  <section class="ga-sec" id="s3" aria-labelledby="s3-t">
+    <div class="ga-sec__head">
+      <span class="ga-sec__no">03 600일 겨울 이벤트 · Winter Resonance</span>
+      <h2 id="s3-t">슬럼프에 빠진 아스트라의 기념곡을 완성시키는 이벤트</h2>
+    </div>
+    <dl class="facts2">
+      <div><dt>스토리</dt><dd>600일 기념곡을 준비하던 가수 아스트라가 슬럼프에 빠지고, 플레이어가 지난 600일의 추억이 담긴 장소를 다시 돌며 영감을 찾아 줍니다.</dd></div>
+      <div><dt>완료 보상</dt><dd>의뢰를 끝내면 완성된 곡 ‘Winter Resonance’의 뮤직비디오가 열립니다. 맵은 눈 배경으로 바뀌고 아스트라 겨울 코스튬이 나옵니다.</dd></div>
+      <div><dt>게임 안</dt><dd>로그인 화면 MV 재생 · 기존 음악 변경 시스템으로 신곡 재생 · 4일 출석(1~3일차 SD 프로필, 4일차 리본 장식) · 다음 캐릭터를 암시하는 로프넷 의뢰 이스터에그</dd></div>
+      <div><dt>게임 밖</dt><dd>디스코드에서 30분 플레이 시 프로필 지급 · 공식 유튜브 노래 커버 이벤트 · 실물 앨범 응모권(5명 본사 견학·항공권) · ‘ZZZ 고사’ SNS 태그 이벤트 · 굿즈 예약 판매</dd></div>
+    </dl>
+
+    <table class="cmp">
+      <caption class="lbl" style="text-align:left;padding:0 0 10px">예산 3천만 원 견적표 (최종)</caption>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">예상 비용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">기획</th><td>서브 의뢰, ZZZ 고사, 디스코드 이벤트 (기존 시스템 재사용)</td><td>1,000,000원</td></tr>
+        <tr><th scope="row">개발</th><td>맵 눈 효과, 로그인 MV, 인게임 음원 재생, 게시판 꾸미기, 출석 (기존 시스템 재사용)</td><td>1,707,000원</td></tr>
+        <tr><th scope="row" class="on">아트</th><td class="on">2D 애니메이션 MV, 아스트라 코스튬 1종, 리본 장식, 앨범·굿즈 디자인</td><td class="on">12,600,000원</td></tr>
+        <tr><th scope="row">사운드</th><td>음원 제작(작곡·편곡·믹싱·마스터링), 가수 섭외·녹음</td><td>6,500,000원</td></tr>
+        <tr><th scope="row">기타</th><td>커버 이벤트 상금, 앨범 응모 경품, 음원 유통·홍보, QA·예비비</td><td>8,193,000원</td></tr>
+      </tbody>
+    </table>
+    <p class="src">합계 30,000,000원. 새 캐릭터 대신 코스튬과 MV에 예산을 몰고, 나머지는 기존 시스템 재활용으로 줄였습니다.</p>
+  </section>
+
+  <!-- 04 -->
+  <section class="ga-sec" id="s4" aria-labelledby="s4-t">
+    <div class="ga-sec__head">
+      <span class="ga-sec__no">04 상황 대응 · 반응이 저조할 때</span>
+      <h2 id="s4-t">이벤트를 몰라서 안 하는 유저에게 접속할 이유를 늘림</h2>
+    </div>
+    <p>수업에서 주어진 가상 상황(대형 업데이트 뒤 반응 저조, 신규·복귀 유입 부진)에 맞춰 KPI를 다시 잡았습니다. 아래 수치는 모두 과제용으로 세운 가정치입니다.</p>
+    <div class="stats" style="margin-top:24px">
+      <div class="stat"><div class="stat__v">5<small>만</small> → 6<small>만</small></div><div class="stat__k">DAU</div><div class="stat__s">직전 기간 대비 목표</div></div>
+      <div class="stat"><div class="stat__v">21.8<small>만</small> → 27<small>만</small></div><div class="stat__k">MAU</div><div class="stat__s">직전 기간 대비 목표</div></div>
+      <div class="stat"><div class="stat__v">1.55<small>만</small> → 1.85<small>만</small></div><div class="stat__k">ARPPU (원)</div><div class="stat__s">직전 기간 대비 목표</div></div>
+    </div>
+    <ul class="dots" style="margin-top:24px">
+      <li>SMART 원칙으로 목표를 쪼갬: 복귀 유저 15% 증가, SNS 참여 1,000건, 11주 동안 주차별 측정</li>
+      <li>큰 제작 대신 이미 있는 화면을 이벤트로 바꿈: 로그인 화면, 음악 재생, 게시판, 출석, 로프넷 의뢰</li>
+      <li>출석만 해도 받는 리본 장식과 디스코드 인증으로 짧은 접속을 습관으로 연결</li>
+    </ul>
+  </section>
+
+  <!-- 05 -->
+  <section class="ga-sec" id="s5" aria-labelledby="s5-t">
+    <div class="ga-sec__head">
+      <span class="ga-sec__no">05 데이터 테이블</span>
+      <h2 id="s5-t">ID 규칙을 먼저 정하고 보상·퀘스트·몬스터를 연결함</h2>
+    </div>
+    <table class="cmp">
+      <thead><tr><th scope="col">ID 대역</th><th scope="col">용도</th><th scope="col">예시</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">6xxxx</th><td>이벤트·한정 아이템</td><td>60004 리본 장식 코스튬 (거래 불가)</td></tr>
+        <tr><th scope="row">7xxxx</th><td>보상 테이블</td><td>70004 → 아이템 60004, 수량 1, 확률 1</td></tr>
+        <tr><th scope="row">8xxxx</th><td>퀘스트·출석·미션</td><td>80004 4일차 접속 → 보상 70004</td></tr>
+        <tr><th scope="row">9xxxx</th><td>외부 이벤트 연동 코드</td><td>90001 앨범 응모권 등록 → 디지털 포토카드</td></tr>
+      </tbody>
+    </table>
+    <div class="three">
+      <div><span class="lbl">아이템 정보</span><h3>분류 4종 · 등급 4단계</h3><p>장식·재화·감상형·외부 연동으로 나누고, 외부 연동형은 클라이언트에서 지급하지 않도록 구분했습니다. 등급은 Normal부터 Heroic까지.</p></div>
+      <div><span class="lbl">퀘스트</span><h3>포스터 홍보 의뢰</h3><p>아스트라의 비서 이블린에게 포스터를 받아 6단지 NPC 5명에게 홍보하면 초대석 티켓 2장. 수락·선택·진행·완료 시점마다 대사를 나눴습니다.</p></div>
+      <div><span class="lbl">몬스터</span><h3>노토리우스 보스 스펙</h3><p>Lv.70 보스의 진영, 등급 코드, 페이즈별 체력, 저항·약점 속성을 표로 만들고 드랍 보상 테이블과 연결했습니다.</p></div>
+    </div>
+    <div class="callout"><strong>대사 원칙</strong><p>모바일 유저가 문장을 읽는 시간은 짧다는 수업 내용에 맞춰, 대사는 한두 문장으로 끊고 설정 설명은 아이템 설명으로 옮겼습니다.</p></div>
+  </section>
+
+  <!-- 06 -->
+  <section class="ga-sec" id="s6" aria-labelledby="s6-t">
+    <div class="ga-sec__head">
+      <span class="ga-sec__no">06 어뷰징 대응</span>
+      <h2 id="s6-t">보상이 걸린 곳마다 악용 방법과 막는 방법을 짝지음</h2>
+    </div>
+    <table class="cmp">
+      <thead><tr><th scope="col">대상</th><th scope="col">예상 악용</th><th scope="col">대응</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">노래 커버</th><td>남의 커버 영상을 도용해 응모</td><td>영상 안에 본인 게임 UID 표시 필수</td></tr>
+        <tr><th scope="row">앨범 응모권</th><td>번호 무작위 대입</td><td>12자리 이상 영문·숫자 난수, 로그인 후 계정당 하루 3회</td></tr>
+        <tr><th scope="row">출석</th><td>접속만 하고 바로 종료</td><td>5분 이상 플레이해야 보상 지급</td></tr>
+        <tr><th scope="row">리딤 코드</th><td>SNS 공유·무작위 입력</td><td>코드 1개당 계정 1개, 계정당 하루 3회 시도</td></tr>
+        <tr><th scope="row">디스코드</th><td>남의 인증샷 도용</td><td>인증 사진에 게임 UID 필수</td></tr>
+        <tr><th scope="row">굿즈</th><td>봇 선점, 허위 주문 후 취소</td><td>휴대폰 본인인증, 카드·계좌이체만, 결제 완료 전에는 재고 차감 안 함</td></tr>
+        <tr><th scope="row">항공권</th><td>당첨 항공권 되팔기</td><td>당첨자 실명·게임 계정·여권 이름 일치 확인</td></tr>
+      </tbody>
+    </table>
+
+    <div class="refs">
+      <span class="lbl">함께 만든 산출물</span>
+      <ul>
+        <li>벤치마킹 시트 · 원페이저 · 이벤트 NPC·보상 콘셉트 이미지</li>
+        <li>예산 견적표 · 상황 반영 KPI · 보상·아이템·퀘스트·몬스터·드랍 데이터 테이블</li>
+        <li>이벤트 랜딩 페이지와 검색 자동완성 키워드(구글·유튜브·네이버) 정리</li>
+      </ul>
+    </div>
+    <p class="credit">수업 과제로 만든 가상 기획이며 실제 이벤트가 아닙니다. KPI·예산·확률은 팀이 과제용으로 정한 가정치입니다. 젠레스 존 제로의 이름·캐릭터·세계관의 권리는 HoYoverse에 있습니다.</p>
+  </section>
+
+  <footer class="ga-foot">
+    <span>MINSEO JO · GAME REPORT</span>
+    <a href="../reports.html">← 보고서 목록</a>
+    <a href="../game-history.html">PLAY LOG &#8599;</a>
+    <span>&copy; 2026</span>
+  </footer>
+</main>
+
+</body>
+</html>
