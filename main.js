@@ -265,6 +265,8 @@
   $('#d-close').addEventListener('click', closeDrawer);
   veil.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer(); });
+  const hashIdx = PROJECTS.findIndex((p) => location.hash === '#p-' + p.no);
+  if (hashIdx >= 0) setTimeout(() => { document.getElementById('p-' + PROJECTS[hashIdx].no).scrollIntoView({ block: 'center' }); openDrawer(hashIdx); }, 300);
 
   /* ------------------------------------------------------- copy email */
   const copyBtn = $('#copy');

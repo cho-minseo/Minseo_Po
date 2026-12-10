@@ -75,7 +75,8 @@
   .sources { margin: 0; padding-left: 20px; font-size: 0.9rem; line-height: 1.8; }
   .sources a { color: var(--ink); text-decoration-color: var(--lime); text-decoration-thickness: 2px; word-break: break-all; }
 
-  .more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .more { column-count: 2; column-gap: 40px; }
+  .more section { break-inside: avoid; margin-bottom: 28px; }
   .more h3 { margin: 0 0 12px; color: var(--muted); }
   .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .pills li { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); background: var(--card); font-size: 0.92rem; line-height: 1.4; }
@@ -100,7 +101,7 @@
 
   @media (max-width: 560px) {
     .log li { grid-template-columns: 1fr; gap: 6px; }
-    .more { grid-template-columns: 1fr; gap: 24px; }
+    .more { column-count: 1; }
     .review { padding: 20px; }
     .compare th, .compare td { padding: 8px 6px; }
   }
@@ -148,14 +149,14 @@
       <span class="num">04</span>
       <div>
         <div class="title-row"><h3>메이플 키우기</h3><div class="chips"><span class="chip chip--genre">방치형·수집 RPG</span><span class="chip">모바일</span></div></div>
-        <p class="note note--pending">분석 추가 예정</p>
+        <p class="note">수업 팀 과제(3인)로 이 게임의 QA 자동화를 진행했다. 고정 좌표 대신 이미지 매칭으로 버튼과 결과를 찾아 누르고, 성공·실패를 Excel로 기록했다. 팝업·재료 부족 같은 돌발 상황 처리와 OCR이 게임 폰트를 못 읽는 한계까지 정리했다. <a href="./index.html#p-05">QA 자동화 프로젝트 보기</a></p>
       </div>
     </li>
     <li>
       <span class="num">05</span>
       <div>
         <div class="title-row"><h3>젠레스 존 제로</h3><div class="chips"><span class="chip chip--genre">액션 RPG·가챠</span><span class="chip">모바일</span></div></div>
-        <p class="note">운빨 요소(가챠 뽑기)가 핵심인 게임으로 플레이. <span class="note--pending">상세 분석 추가 예정</span></p>
+        <p class="note">운빨 요소(가챠 뽑기)가 핵심인 게임으로 플레이. 수업 팀 프로젝트로 이 게임의 추석·600일 겨울 이벤트를 기획했다. 경쟁작 명조의 추석 이벤트를 벤치마킹해 '보상 효율이 낮다'는 약점을 확정 보상과 천장으로 보완하고, 예산 견적·데이터 테이블·어뷰징 대응까지 정리했다. <a href="./reports/zzz-event.html">이벤트 기획서 보기</a></p>
       </div>
     </li>
     <li>
@@ -189,109 +190,180 @@
   </ol>
 
   <h2 id="more">그 밖에 플레이한 게임</h2>
-  <p class="section-note">PC 35 · 모바일 58 — 플레이 기간과 분석은 차차 추가합니다</p>
+  <p class="section-note">총 99개 · 장르별로 묶었고, 태그는 플레이한 플랫폼입니다</p>
   <div class="more">
     <section>
-      <h3 class="label">PC · 35</h3>
+      <h3 class="label">RPG · 3</h3>
       <ul class="pills">
-        <li>메이플랜드<span>메이플스토리 월드</span></li>
-        <li>마인크래프트<span>샌드박스</span></li>
-        <li>오버워치<span>팀 FPS · 9년</span></li>
-        <li>발로란트<span>전술 FPS</span></li>
-        <li>팰월드<span>생존·크래프트</span></li>
-        <li>Terraria<span>샌드박스</span></li>
-        <li>콜 오브 듀티 4<span>FPS</span></li>
-        <li>Left 4 Dead 2<span>협동 FPS</span></li>
-        <li>Dead by Daylight<span>비대칭 공포</span></li>
-        <li>서든어택<span>FPS</span></li>
-        <li>문명 6<span>턴제 전략</span></li>
-        <li>It Takes Two<span>협동 어드벤처</span></li>
-        <li>Lethal Company<span>협동 공포</span></li>
-        <li>Overcooked! 2<span>협동 요리</span></li>
-        <li>The Forest<span>생존 공포</span></li>
-        <li>Sons of the Forest<span>생존 공포</span></li>
-        <li>Goose Goose Duck<span>소셜 추리</span></li>
-        <li>Raft<span>생존·크래프트</span></li>
-        <li>프로젝트 좀보이드<span>좀비 생존</span></li>
-        <li>R.E.P.O.<span>협동 공포</span></li>
-        <li>PEAK<span>협동 등반</span></li>
-        <li>Unrailed!<span>협동 파티</span></li>
-        <li>Dub Night Live<span>더빙 파티</span></li>
-        <li>DEVOUR<span>협동 공포</span></li>
-        <li>GTFO<span>협동 공포 FPS</span></li>
-        <li>Don't Scream Together<span>협동 공포</span></li>
-        <li>옛날 재래시장 시뮬레이터<span>시뮬레이션</span></li>
-        <li>Supermarket Chaos</li>
-        <li>Oh Deer</li>
-        <li>머신 파티</li>
-        <li>Scam Line</li>
-        <li>Species: Unknown</li>
-        <li>Human: Fall Flat<span>물리 퍼즐</span></li>
-        <li>우리는 여기에 있었다<span>협동 퍼즐</span></li>
-        <li>방탈출 시뮬레이터 2<span>방탈출 퍼즐</span></li>
+        <li>메이플랜드<span>PC</span></li>
+        <li>제우스: 오만의 신<span>모바일·PC</span></li>
+        <li>탑과 용병단<span>모바일</span></li>
       </ul>
     </section>
     <section>
-      <h3 class="label">MOBILE · 58</h3>
+      <h3 class="label">방치형·키우기 · 6</h3>
       <ul class="pills">
-        <li>버섯커 키우기<span>방치형 RPG</span></li>
-        <li>탑과 용병단</li>
-        <li>제우스: 오만의 신<span>PC 버전 있음</span></li>
-        <li>포켓몬 GO<span>위치 기반 AR</span></li>
-        <li>브롤스타즈<span>팀 대전 액션</span></li>
-        <li>어몽어스<span>소셜 추리</span></li>
-        <li>쿠키런</li>
-        <li>제5인격<span>비대칭 대전</span></li>
-        <li>냥코대전쟁<span>디펜스</span></li>
-        <li>탕탕특공대<span>로그라이트 슈팅</span></li>
-        <li>운빨존많겜<span>랜덤 디펜스</span></li>
-        <li>템플런<span>러닝</span></li>
-        <li>길건너 친구들<span>아케이드</span></li>
-        <li>Geometry Dash<span>리듬 플랫포머</span></li>
-        <li>Doodle Jump<span>점프 아케이드</span></li>
-        <li>UNO<span>카드</span></li>
-        <li>Pikmin Bloom<span>위치 기반</span></li>
-        <li>꿈의 마을<span>마을 경영 · 많이 플레이</span></li>
-        <li>억만장자 키우기<span>방치형 · 오래 플레이</span></li>
-        <li>헌터 어쌔신<span>잠입 액션</span></li>
-        <li>에이스크래프트: 협동 비행 슈팅<span>협동 슈팅</span></li>
-        <li>거지키우기<span>방치형</span></li>
-        <li>원조 나메코 재배키트<span>수집 방치형</span></li>
-        <li>좋은 피자, 위대한 피자<span>가게 경영</span></li>
-        <li>마루는 강쥐: 나 카페사장 됐다? 짱이지!<span>카페 경영 · 웹툰 IP</span></li>
-        <li>Merge Inn<span>머지</span></li>
-        <li>후크: 낚시대장 타이쿤<span>타이쿤</span></li>
-        <li>주행의 달인<span>운전</span></li>
-        <li>취준생 키우기<span>방치형</span></li>
-        <li>Idle Office<span>방치형</span></li>
-        <li>aquapark.io</li>
-        <li>아쿠아랜드: 크레이지 서바이벌</li>
-        <li>플랜티스와 좀비깡패</li>
-        <li>양돈장 MIX</li>
-        <li>Foodie Sizzle</li>
-        <li>침착한 줄넘기</li>
-        <li>Bounce Ball</li>
-        <li>Yatzy 클래식<span>주사위</span></li>
-        <li>솔리테어 팜 빌리지<span>솔리테어</span></li>
-        <li>Jewel Coloring<span>컬러링</span></li>
-        <li>로얄 매치<span>매치3 퍼즐</span></li>
-        <li>Gardenscapes<span>매치3 · 꾸미기</span></li>
-        <li>앵그리버드 2<span>물리 퍼즐</span></li>
-        <li>Cut the Rope<span>물리 퍼즐</span></li>
-        <li>스왐피는 어디에? 2<span>물리 퍼즐</span></li>
-        <li>Color Block Jam<span>블록 퍼즐</span></li>
-        <li>브레인아웃<span>퍼즐</span></li>
-        <li>마법의 정렬 (Magic Sort)<span>정렬 퍼즐</span></li>
-        <li>Bus Traffic Fever<span>퍼즐</span></li>
-        <li>Jewel Sliding<span>블록 퍼즐</span></li>
-        <li>Block Out<span>블록 퍼즐</span></li>
-        <li>Knit Out<span>퍼즐</span></li>
-        <li>Perfect Tidy: 완벽한 정리<span>정리 퍼즐</span></li>
-        <li>Dreamy Room<span>정리 퍼즐</span></li>
-        <li>QS 몽키랜드 과일 합치기<span>합치기 퍼즐</span></li>
-        <li>Brain Puzzle 1·2·3<span>퍼즐</span></li>
-        <li>Meowdoku<span>퍼즐</span></li>
-        <li>옆자리는 누구?: 꿀잼 논리 퍼즐<span>논리 퍼즐</span></li>
+        <li>버섯커 키우기<span>모바일</span></li>
+        <li>억만장자 키우기<span>모바일</span></li>
+        <li>거지키우기<span>모바일</span></li>
+        <li>취준생 키우기<span>모바일</span></li>
+        <li>Idle Office<span>모바일</span></li>
+        <li>원조 나메코 재배키트<span>모바일</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">슈팅·FPS · 7</h3>
+      <ul class="pills">
+        <li>오버워치<span>PC</span></li>
+        <li>발로란트<span>PC</span></li>
+        <li>배틀그라운드<span>PC</span></li>
+        <li>콜 오브 듀티 4<span>PC</span></li>
+        <li>서든어택<span>PC</span></li>
+        <li>탕탕특공대<span>모바일</span></li>
+        <li>에이스크래프트: 협동 비행 슈팅<span>모바일</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">대전·비대칭 · 4</h3>
+      <ul class="pills">
+        <li>브롤스타즈<span>모바일</span></li>
+        <li>제5인격<span>모바일</span></li>
+        <li>Dead by Daylight<span>PC</span></li>
+        <li>헌터 어쌔신<span>모바일</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">협동 공포 · 7</h3>
+      <ul class="pills">
+        <li>Lethal Company<span>PC</span></li>
+        <li>R.E.P.O.<span>PC</span></li>
+        <li>DEVOUR<span>PC</span></li>
+        <li>GTFO<span>PC</span></li>
+        <li>Don't Scream Together<span>PC</span></li>
+        <li>Species: Unknown<span>PC</span></li>
+        <li>Left 4 Dead 2<span>PC</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">생존·크래프트 · 8</h3>
+      <ul class="pills">
+        <li>마인크래프트<span>PC</span></li>
+        <li>Terraria<span>PC</span></li>
+        <li>팰월드<span>PC</span></li>
+        <li>Raft<span>PC</span></li>
+        <li>The Forest<span>PC</span></li>
+        <li>Sons of the Forest<span>PC</span></li>
+        <li>프로젝트 좀보이드<span>PC</span></li>
+        <li>아쿠아랜드: 크레이지 서바이벌<span>모바일</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">협동·파티 · 11</h3>
+      <ul class="pills">
+        <li>It Takes Two<span>PC</span></li>
+        <li>Overcooked! 2<span>PC</span></li>
+        <li>Unrailed!<span>PC</span></li>
+        <li>PEAK<span>PC</span></li>
+        <li>Human: Fall Flat<span>PC</span></li>
+        <li>우리는 여기에 있었다<span>PC</span></li>
+        <li>Pummel Party<span>PC</span></li>
+        <li>마리오 파티<span>콘솔</span></li>
+        <li>마리오 파티 2<span>콘솔</span></li>
+        <li>머신 파티<span>PC</span></li>
+        <li>Dub Night Live<span>PC</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">소셜 추리 · 4</h3>
+      <ul class="pills">
+        <li>어몽어스<span>모바일</span></li>
+        <li>Goose Goose Duck<span>PC</span></li>
+        <li>Scam Line<span>PC</span></li>
+        <li>Oh Deer<span>PC</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">전략·디펜스 · 4</h3>
+      <ul class="pills">
+        <li>문명 6<span>PC</span></li>
+        <li>냥코대전쟁<span>모바일</span></li>
+        <li>운빨존많겜<span>모바일</span></li>
+        <li>플랜티스와 좀비깡패<span>모바일</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">플랫포머·아케이드 · 9</h3>
+      <ul class="pills">
+        <li>슈퍼 마리오 3D 월드 + 퓨리 월드<span>콘솔</span></li>
+        <li>쿠키런<span>모바일</span></li>
+        <li>템플런<span>모바일</span></li>
+        <li>길건너 친구들<span>모바일</span></li>
+        <li>Geometry Dash<span>모바일</span></li>
+        <li>Doodle Jump<span>모바일</span></li>
+        <li>침착한 줄넘기<span>모바일</span></li>
+        <li>aquapark.io<span>모바일</span></li>
+        <li>주행의 달인<span>모바일</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">시뮬레이션·경영 · 8</h3>
+      <ul class="pills">
+        <li>동물의 숲<span>콘솔</span></li>
+        <li>꿈의 마을<span>모바일</span></li>
+        <li>좋은 피자, 위대한 피자<span>모바일</span></li>
+        <li>마루는 강쥐: 나 카페사장 됐다? 짱이지!<span>모바일</span></li>
+        <li>후크: 낚시대장 타이쿤<span>모바일</span></li>
+        <li>옛날 재래시장 시뮬레이터<span>PC</span></li>
+        <li>Supermarket Chaos<span>PC</span></li>
+        <li>양돈장 MIX<span>모바일</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">위치 기반 · 2</h3>
+      <ul class="pills">
+        <li>포켓몬 GO<span>모바일</span></li>
+        <li>Pikmin Bloom<span>모바일</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">보드·카드 · 3</h3>
+      <ul class="pills">
+        <li>UNO<span>모바일</span></li>
+        <li>Yatzy 클래식<span>모바일</span></li>
+        <li>솔리테어 팜 빌리지<span>모바일</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">머지·매치3 · 4</h3>
+      <ul class="pills">
+        <li>Merge Inn<span>모바일</span></li>
+        <li>로얄 매치<span>모바일</span></li>
+        <li>Gardenscapes<span>모바일</span></li>
+        <li>Foodie Sizzle<span>모바일</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="label">퍼즐 · 19</h3>
+      <ul class="pills">
+        <li>앵그리버드 2<span>모바일</span></li>
+        <li>Cut the Rope<span>모바일</span></li>
+        <li>스왐피는 어디에? 2<span>모바일</span></li>
+        <li>Bounce Ball<span>모바일</span></li>
+        <li>방탈출 시뮬레이터 2<span>PC</span></li>
+        <li>Color Block Jam<span>모바일</span></li>
+        <li>브레인아웃<span>모바일</span></li>
+        <li>마법의 정렬 (Magic Sort)<span>모바일</span></li>
+        <li>Bus Traffic Fever<span>모바일</span></li>
+        <li>Jewel Sliding<span>모바일</span></li>
+        <li>Block Out<span>모바일</span></li>
+        <li>Knit Out<span>모바일</span></li>
+        <li>Perfect Tidy: 완벽한 정리<span>모바일</span></li>
+        <li>Dreamy Room<span>모바일</span></li>
+        <li>QS 몽키랜드 과일 합치기<span>모바일</span></li>
+        <li>Brain Puzzle 1·2·3<span>모바일</span></li>
+        <li>Meowdoku<span>모바일</span></li>
+        <li>옆자리는 누구?: 꿀잼 논리 퍼즐<span>모바일</span></li>
+        <li>Jewel Coloring<span>모바일</span></li>
       </ul>
     </section>
   </div>
